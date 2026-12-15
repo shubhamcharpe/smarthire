@@ -3,6 +3,7 @@ package com.smarthire.smarthire.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDate;
 
@@ -26,4 +27,8 @@ public class JobApplication {
     private LocalDate appliedDate = LocalDate.now();
 
     private String notes;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    @JsonIgnore
+    private User user;
 }
